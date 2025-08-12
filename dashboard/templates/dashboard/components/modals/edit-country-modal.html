@@ -1,0 +1,39 @@
+
+  <!-- Modal -->
+  <div class="modal fade" id="countryModal" tabindex="-1" aria-labelledby="countryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="countryModalLabel">Add Country</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div id="message" class="w-75 mx-auto"></div>
+        <div class="modal-body">
+          <form action="" method="POST" id="country_form" class="needs-validation" novalidate>
+            <input type="hidden" id="method" name="_method" value="POST" />
+            <input type="hidden" id="id" name="id" />
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="name" class="col-form-label">Name:</label>
+              <input type="text" class="form-control" name="name" id="name" required>
+              <div class="invalid-feedback">
+                Name is required.
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <label for="code" class="col-form-label">Code:</label>
+              <input type="text" class="form-control" name="code" id="code" required>
+              <div class="invalid-feedback">
+                Code is required.
+              </div>
+              <!-- TODO: Add continent select-->
+            </div>
+               <div class="d-grid d-md-flex justify-content-md-end ">
+                <button type="submit" id="country_submit" class="btn btn-success ">Add Country</button>
+              </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>

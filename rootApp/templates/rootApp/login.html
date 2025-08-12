@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  	<title>Geovault - Login</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link
+      rel="icon"
+      href="{% static 'dashboard/assets/img/kaiadmin/geovault-2.webp' %}"
+      type="image/x-icon"
+    />
+    <link
+    rel="icon"
+    href="{% static 'dashboard/assets/img/kaiadmin/geovault-2.webp' %}"
+    type="image/x-icon"
+  />
+
+    <!-- Fonts and icons -->
+    <script src="{% static 'dashboard/assets/js/plugin/webfont/webfont.min.js' %}"></script>
+
+    <!-- CSS Files -->
+    <link href="{% static 'dashboard/assets/css/bootstrap.min.css' %}" rel="stylesheet" />
+    
+	<link rel="stylesheet" href="{% static 'rootApp/assets/css/login.css' %}">
+
+	</head>
+    <body>
+        <main class="container login-container">
+            <div class="d-flex justify-content-center align-items-center h-100">
+            <div class="row flex-column justify-self-center justify-content-center align-items-center border rounded-5 p-5 login-body">
+                <div class="col-12 col-md-12 text-center">
+                    <h2 class="heading-section">GeoVault Admin</h2>
+                </div>
+                <div class="col-12 col-md-12 col-lg-12 signin-form-container">
+                    <div class="">
+                        <!-- <div class="d-flex">
+                            <div class="w-100">
+                                <h3 class="mb-4">Sign In</h3>
+                            </div>
+								<div class="w-100">
+									<p class="social-media d-flex justify-content-end">
+										<a href="#" class="social-icon d-flex align-items-center justify-content-center"><span class="fa fa-facebook"></span></a>
+										<a href="#" class="social-icon d-flex align-items-center justify-content-center"><span class="fa fa-twitter"></span></a>
+									</p>
+								</div>
+                        </div> -->
+                    <div class="d-flex align-items-center my-3">
+                        <hr class="flex-grow-1">
+                        <span class="px-3 description">Your GeoSpatial Vault</span>
+                        <hr class="flex-grow-1">
+                    </div>
+                    <form action="#" class="signin-form" id="login_form">
+			      		<div class="form-group mb-3">
+			      			<label class="label" for="name">Username</label>
+			      			<input type="text" class="form-control" placeholder="Username" id="username" name="username" required>
+			      		</div>
+                        <div class="form-group mb-3">
+                            <label class="label" for="password">Password</label>
+                            <input type="password" class="form-control" placeholder="Password" id="password" name="password" required>
+                        </div>
+
+                        <div class="remember-container d-flex justify-content-between">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="checkDefault">
+                                <label class="form-check-label" for="checkDefault">
+                                    Remember this Device
+                                </label>
+                            </div>
+                            <div class="">
+                                <a href="#" class="link">Forgot Password?</a>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button id="login_submit" type="submit" class="form-control btn btn-success rounded-pill submit px-3">Sign In</button>
+                        </div>
+                    </form>
+                    <p class="not-a-member text-center mt-2">Not a member? <a data-toggle="tab" class="link ps-1" href="#signup"> Sign Up</a></p>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </main>
+
+        <!-- <script src="js/main.js"></script> -->
+
+	</body>
+    <!--   Core JS Files   -->
+    <script src="{% static 'dashboard/assets/js/core/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'dashboard/assets/js/core/popper.min.js' %}"></script>
+    <script src="{% static 'dashboard/assets/js/core/bootstrap.min.js' %}"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="{% static 'dashboard/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js' %}"></script>
+
+    <!-- Chart JS -->
+    <script src="{% static 'dashboard/assets/js/plugin/chart.js/chart.min.js' %}"></script>
+
+    <!-- jQuery Sparkline -->
+    <script src="{% static 'dashboard/assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js' %}"></script>
+
+    <!-- Chart Circle -->
+    <script src="{% static 'dashboard/assets/js/plugin/chart-circle/circles.min.js' %}"></script>
+
+    <!-- Datatables -->
+    <script src="{% static 'dashboard/assets/js/plugin/datatables/datatables.min.js' %}"></script>
+
+    <!-- Bootstrap Notify -->
+    <script src="{% static 'dashboard/assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js' %}"></script>
+
+    <!-- jQuery Vector Maps -->
+    <script src="{% static 'dashboard/assets/js/plugin/jsvectormap/jsvectormap.min.js' %}"></script>
+    <script src="{% static 'dashboard/assets/js/plugin/jsvectormap/world.js' %}"></script>
+
+    <!-- Sweet Alert -->
+    <!-- <script src="{% static 'dashboard/assets/js/plugin/sweetalert/sweetalert.min.js' %}"></script> -->
+    <script src="https://unpkg.com/sweetalert2@11"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="{% static 'dashboard/assets/js/kaiadmin.min.js' %}"></script>
+
+    <!-- Kaiadmin DEMO methods, don't include it in your project! -->
+    <script src="{% static 'dashboard/assets/js/setting-demo.js' %}"></script>
+    <script src="{% static 'dashboard/assets/js/demo.js' %}"></script>
+
+    <script>
+          $("#login_submit").click(function () {
+          event.preventDefault();
+          $('#loading-spinner').removeClass('d-none');
+    
+          var data = new FormData($('#login_form').get(0));
+    
+          $.ajax({
+            url: '{% url "root_app:login" %}',
+            type: 'POST',
+            data: data,
+            processData: false,
+            contentType: false,
+            success: function (data) {
+
+    
+              if (data.status == 200) {
+                $('#loading-spinner').addClass('d-none')
+                // window.history.back()
+                window.location.replace(data.redirect_url)
+              } else {
+                $('#loading-spinner').addClass('d-none')
+                setTimeout(function(){$('#login_message').html(``)}, 3000)
+              }
+    
+            }
+          });
+          
+        })
+    </script>
+</html>
+

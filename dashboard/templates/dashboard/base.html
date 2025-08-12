@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Geovault - {% block titile %}{% endblock %}</title>
+    <meta
+      content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
+      name="viewport"
+    />
+    <!-- href="{% static 'dashboard/assets/img/kaiadmin/favicon.ico' %}" -->
+    <link
+      rel="icon"
+      href="{% static 'dashboard/assets/img/kaiadmin/geovault-2.webp' %}"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts and icons -->
+    <script src="{% static 'dashboard/assets/js/plugin/webfont/webfont.min.js' %}"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons",
+          ],
+          urls: ["{% static 'dashboard/assets/css/fonts.min.css' %}"],
+        },
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS Files -->
+    <link href="{% static 'dashboard/assets/css/bootstrap.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'dashboard/assets/css/plugins.min.css' %}" rel="stylesheet" />
+    <!-- <link href="{% static 'dashboard/assets/css/kaiadmin.min.css' %}" rel="stylesheet" /> -->
+    <link href="{% static 'dashboard/assets/css/kaiadmin.css' %}" rel="stylesheet" />
+
+    <!-- CSS Just for demo purpose, don't include it in your project -->
+    <link href="{% static 'dashboard/assets/css/demo.css' %}" rel="stylesheet" />
+
+    <!-- Leaflet CSS CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+  </head>
+  <body>
+    <div class="wrapper">
+
+
+    <!-- Sidenav -->
+    {% include 'dashboard/components/side-nav.html' %}
+
+      <div class="main-panel">
+        <div class="main-header">
+        <!-- Navbar -->
+        {% include 'dashboard/components/navbar.html' %}
+        </div>
+     
+        <div id="loading-spinner" class="spinner d-none">
+          <div class="spinner-icon"></div>
+        </div>
+        
+        {% block body %}
+        {% endblock %}
+
+        <!-- Footer -->
+        {% include 'dashboard/components/footer.html' %}
+
+      </div>
+
+      <!-- Custom template | don't include it in your project! -->
+      <!-- {% include 'dashboard/components/custom-temp-colors.html' %} -->
+      <!-- End Custom template -->
+  
+    </div>
+
+
+    <!--   Core JS Files   -->
+    <script src="{% static 'dashboard/assets/js/core/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'dashboard/assets/js/core/popper.min.js' %}"></script>
+    <script src="{% static 'dashboard/assets/js/core/bootstrap.min.js' %}"></script>
+
+    <!-- jQuery Scrollbar -->
+    <script src="{% static 'dashboard/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js' %}"></script>
+
+    <!-- Chart JS -->
+    <script src="{% static 'dashboard/assets/js/plugin/chart.js/chart.min.js' %}"></script>
+
+    <!-- jQuery Sparkline -->
+    <script src="{% static 'dashboard/assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js' %}"></script>
+
+    <!-- Chart Circle -->
+    <script src="{% static 'dashboard/assets/js/plugin/chart-circle/circles.min.js' %}"></script>
+
+    <!-- Datatables -->
+    <script src="{% static 'dashboard/assets/js/plugin/datatables/datatables.min.js' %}"></script>
+
+    <!-- Bootstrap Notify -->
+    <script src="{% static 'dashboard/assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js' %}"></script>
+
+    <!-- jQuery Vector Maps -->
+    <script src="{% static 'dashboard/assets/js/plugin/jsvectormap/jsvectormap.min.js' %}"></script>
+    <script src="{% static 'dashboard/assets/js/plugin/jsvectormap/world.js' %}"></script>
+
+    <!-- Sweet Alert -->
+    <!-- <script src="{% static 'dashboard/assets/js/plugin/sweetalert/sweetalert.min.js' %}"></script> -->
+    <script src="https://unpkg.com/sweetalert2@11"></script>
+
+    <!-- Kaiadmin JS -->
+    <script src="{% static 'dashboard/assets/js/kaiadmin.min.js' %}"></script>
+
+    <!-- Kaiadmin DEMO methods, don't include it in your project! -->
+    <script src="{% static 'dashboard/assets/js/setting-demo.js' %}"></script>
+    <script src="{% static 'dashboard/assets/js/demo.js' %}"></script>
+
+    <!-- Leaflet JS CDN -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script> 
+      var map = L.map('map').setView([0, 0], 2); // Default view
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+    </script>
+
+    <script>
+      const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 2500,
+        timerProgressBar: true,
+      })
+
+      $("#lineChart").sparkline([102, 109, 120, 99, 110, 105, 115], {
+        type: "line",
+        height: "70",
+        width: "100%",
+        lineWidth: "2",
+        lineColor: "#177dff",
+        fillColor: "rgba(23, 125, 255, 0.14)",
+      });
+
+      $("#lineChart2").sparkline([99, 125, 122, 105, 110, 124, 115], {
+        type: "line",
+        height: "70",
+        width: "100%",
+        lineWidth: "2",
+        lineColor: "#f3545d",
+        fillColor: "rgba(243, 84, 93, .14)",
+      });
+
+      $("#lineChart3").sparkline([105, 103, 123, 100, 95, 105, 115], {
+        type: "line",
+        height: "70",
+        width: "100%",
+        lineWidth: "2",
+        lineColor: "#ffa534",
+        fillColor: "rgba(255, 165, 52, .14)",
+      });
+    </script>
+
+
+{% block js %}
+{% endblock %}
+  </body>
+</html>

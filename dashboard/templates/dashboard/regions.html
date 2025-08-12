@@ -1,0 +1,218 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block titile %} Regions/States {% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="page-inner">
+        <div class="page-header">
+          <h3 class="fw-bold mb-3">Regions/States</h3>
+          <ul class="breadcrumbs mb-3">
+            <li class="nav-home">
+              <a href="/dashboard">
+                <i class="icon-home"></i>
+              </a>
+            </li>
+            <li class="separator">
+              <i class="icon-arrow-right"></i>
+            </li>
+            <li class="nav-item">
+              <a href="/dashboard/regions">Regions/States</a>
+            </li>
+          </ul>
+        </div>
+
+        {% include 'dashboard/components/modals/edit-region-modal.html' %}
+
+        <div class="col-md-12">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">List of All Regions / States</h4>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table
+                id="regions-datatables"
+                class="display table table-striped table-hover"
+              >
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>#</th>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Country</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tfoot>
+                  <tr>
+                    <th>ID</th>
+                    <th>#</th>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Country</th>
+                    <th>Actions</th>
+                  </tr>
+                </tfoot>
+                <tbody>
+                    {% for region in regions %}
+                    <tr>
+                        <td >{{region.id}}</td>  
+                        <td style="width: 5px;">{{forloop.counter}}</td>
+                        <td data-id="{{region.id}}" class="view">{{region.region_code}}</td>
+                        <td class="view">{{region.region}}</td>
+                        <td>{{region.country_fk}}</td>
+            
+                        <td class="text-en d-flex justify-content-start">
+                          <button type="button" class="edit-btn btn btn-success" data-id="{{region.id}}"  data-bs-toggle="modal" data-bs-target="#regionModal"><i class="bi bi-pencil-square"></i> Edit</button>
+                          <button type="button" class="delete-btn btn btn-danger ms-1" data-id="{{region.id}}"><i class="bi bi-trash"></i> Delete</button>
+                        </td>
+                      </tr>
+                    {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script>
+  $(document).ready(function () {
+    const table = $("#regions-datatables").DataTable({
+      columnDefs: [
+        {
+            targets: 0,
+            visible: false,
+            searchable: false
+        },
+    ],
+    order: [[1, 'asc']],
+    });
+    
+    $('#regions-datatables').on( 'click', '.view', function () {
+      id = table.row(this).data()[0];
+      window.location.href = `{% url 'dashboard:dashboard_regions' %}?id=${id}`
+    });
+  });
+
+    $("#region_form").on("submit", function (event) {
+    "use strict";
+
+    const form = this;
+
+    if (!form.checkValidity()) {
+      event.preventDefault();
+      event.stopPropagation();
+      form.classList.add("was-validated");
+      return false;
+    }
+
+    $("#loading-spinner").removeClass("d-none");
+
+    var data = new FormData(form);
+
+    $.ajax({
+      url: '{% url "dashboard:dashboard_regions" %}',
+      type: "POST",
+      data: data,
+      processData: false,
+      contentType: false,
+      success: function (data) {
+        if (data.status == 200) {
+          $("#loading-spinner").addClass("d-none");
+          $('#regionModal').modal('hide')
+          Toast.fire({
+            icon: "success",
+            title: data.message,
+          });
+          setTimeout(function () {
+            window.location.reload();
+          }, 2000);
+        } else {
+          $("#loading-spinner").addClass("d-none");
+          Toast.fire({
+            icon: "error",
+            title: data.message,
+          });
+        }
+      },
+    });
+    return false;
+  });
+
+  $("#regions-datatables").on("click", ".edit-btn", function () {
+    id = $(this).attr("data-id");
+    $("#regionModalLabel").html("Edit Region");
+    $("#region_submit").html("Edit Region");
+    $("#method").attr("value", "PUT");
+    $("#id").attr("value", id);
+
+    $.ajax({
+      url: `{% url "dashboard:dashboard_regions" %}?id=${id}`,
+      type: "GET",
+      processData: false,
+      contentType: false,
+      success: function (data) {
+        $("#name").val(data.region.region);
+        $("#code").val(data.region.region_code);
+      },
+    });
+  });
+
+
+  $('#regions-datatables').on('click', '.delete-btn', function () {
+    var id = $(this).attr("data-id");
+
+    Swal.fire({
+        title: "Confirmation",
+        text: "You are about to delete this region. Continue?",
+        icon: "info",
+        showCancelButton: true,
+        confirmButtonText: "Continue",
+        confirmButtonColor: '#F25961',
+        cancelButtonColor: '#31CE36',
+    }).then((result) => {
+        if (!result.isConfirmed) return;
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            iconColor: 'red',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: "Yes, delete it!",
+            cancelButtonText: "No, cancel!",
+        }).then((result) => {
+            if (!result.isConfirmed) return;
+
+            $.ajax({
+                url: `{% url "dashboard:dashboard_regions" %}?id=${id}`,
+                type: 'DELETE',
+                processData: false,
+                contentType: false,
+                success: function (data) {
+                    Swal.fire({
+                        title: data.status == '200' ? "Success!" : "Error!",
+                        text: data.status == '200' ? "Record deleted successfully" : `Oops, ${data.message}`,
+                        icon: data.status == '200' ? "success" : "error",
+                    }).then(() => {
+                        if (data.status == '200') location.reload();
+                    });
+                }
+            });
+        });
+    });
+});
+
+</script>
+
+
+{% endblock %}

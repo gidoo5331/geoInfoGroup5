@@ -1,0 +1,501 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block titile %} Add Map {% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="page-inner">
+        <div class="page-header">
+          <h3 class="fw-bold mb-3">Maps</h3>
+          <ul class="breadcrumbs mb-3">
+            <li class="nav-home">
+              <a href="/dashboard">
+                <i class="icon-home"></i>
+              </a>
+            </li>
+            <li class="separator">
+              <i class="icon-arrow-right"></i>
+            </li>
+            <li class="nav-item">
+              <a href="/dashboard/maps">Maps</a>
+            </li>
+            <li class="separator">
+              <i class="icon-arrow-right"></i>
+            </li>
+            <li class="nav-item">
+              <a href="/dashboard/add-map">Add Map</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-md-12">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">New Map Entry</h4>
+          </div>
+          <div class="card-body">              
+
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+              <form id="add_new_map_form" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                {% csrf_token %}
+                <!-- TITLE -->
+                <div class="mb-3">
+                  <label for="title" class="form-label">Title<span class="text-danger">*</span></label>
+                  <input type="text" id="title" name="title" class="form-control" placeholder="Enter map title" required>
+                  <div class="invalid-feedback">Please provide a title.</div>
+                </div>
+
+                <!-- DESCRIPTION -->
+                <div class="mb-3">
+                  <label for="description" class="form-label">Description<span class="text-danger">*</span></label>
+                  <textarea id="description" name="description" rows="3" class="form-control" placeholder="Brief description..." required></textarea>
+                  <div class="invalid-feedback">Please provide a description.</div>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <div class="mb-4">
+                      <label for="image" class="form-label">Map Image<span class="text-danger">*</span></label>
+                      <input type="file" id="image" name="image" class="form-control" accept="image/*" required>
+                      <div class="invalid-feedback">Please upload a map image.</div>
+                      <div class="mt-3">
+                        <img id="image-preview" src="#" alt="Image Preview" class="img-fluid rounded" style="display: none; max-height: 300px;" />
+                      </div>
+                    </div>
+                  </div>
+                  <!-- SOURCE -->
+                  <div class="col-md-6 mb-3">
+                    <div class="mb-3">
+                      <label for="source" class="form-label">Source<span class="text-danger">*</span></label>
+                      <input type="text" id="source" name="source" class="form-control" placeholder="Data source" required>
+                      <div class="invalid-feedback">Please provide the source of the map data.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SCALE, PROJECTION, RESOLUTION -->
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="scale" class="form-label">Scale<span class="text-danger">*</span></label>
+                    <input type="text" id="scale" name="scale" class="form-control" placeholder="e.g., 1:50,000" required>
+                    <div class="invalid-feedback">Please specify the map scale.</div>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="projection" class="form-label">Projection</label>
+                    <input type="text" id="projection" name="projection" class="form-control" placeholder="e.g., UTM Zone 30N">
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="resolution" class="form-label">Resolution</label>
+                    <input type="text" id="resolution" name="resolution" class="form-control" placeholder="e.g., 10m">
+                  </div>
+                </div>
+
+
+              <hr class="my-4">
+
+                <!-- CATEGORIES -->
+                <div class="mb-4">
+                  <label for="categories" class="form-label">Categories<span class="text-danger">*</span></label>
+                  <select class="form-select" id="categories" name="categories[]" multiple required>
+                    {% for category in categories %}
+                      <option value="{{ category.id }}">{{ category.name }}</option>
+                    {% endfor %}
+                  </select>
+                  <div class="invalid-feedback">Please select at least one category.</div>
+                </div>
+
+
+                <hr class="my-4">
+
+                <h4 class="mb-3">Location</h4>
+
+                <!-- CONTINENT -->
+                <div class="mb-3">
+                  <label for="continent" class="form-label">Continent</label>
+                  <select class="form-select" id="continent" name="continent">
+                    <option value="">Select Continent</option>
+                    {% for continent in continents %}
+                      <option value="{{ continent.id }}">{{ continent.continent }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <!-- COUNTRY -->
+                <div class="mb-3">
+                  <label for="country" class="form-label">Country</label>
+                  <select class="form-select" id="country" name="country">
+                    <option value="">Select Country</option>
+                    {% for country in countries %}
+                    <option value="{{ country.id }}">{{ country.country }}</option>
+                  {% endfor %}
+                  </select>
+                </div>
+
+                <!-- REGION -->
+                <div class="mb-3">
+                  <label for="region" class="form-label">Region</label>
+                  <select class="form-select" id="region" name="region">
+                    <option value="">Select Region</option>
+                    {% for region in regions %}
+                    <option value="{{ region.id }}">{{ region.region }}</option>
+                  {% endfor %}
+                  </select>
+                </div>
+
+                <!-- DISTRICT -->
+                <div class="mb-4">
+                  <label for="district" class="form-label">District</label>
+                  <select class="form-select" id="district" name="district">
+                    <option value="">Select District</option>
+                    {% for district in districts %}
+                    <option value="{{ district.id }}">{{ district.district }}</option>
+                  {% endfor %}
+
+                  </select>
+                </div>
+
+                <!-- SUBMIT -->
+                <div class="d-grid">
+                  <button type="submit" class="btn btn-primary btn-lg rounded-pill">Save Map</button>
+                </div>
+              </form>
+            </div>
+                        
+
+
+
+
+
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<!-- Select2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+
+  $(document).ready(function() {
+    $('#continent, #country, #region, #district, #categories').select2({ width: '100%' });
+
+    // Track original continent, country, and region
+    let originalContinent = null;
+    let originalCountry = null;
+    let originalRegion = null;
+
+    
+    // When continent is changed
+    $('#continent').on('change', function() {
+        const selectedContinent = $(this).val();
+        const clearData = $(this).is('[data-updated]') ;
+
+        // If continent is changed, clear country, region, and district
+        if (selectedContinent !== originalContinent ) {
+          if (!clearData) {
+            $('#country').val('').trigger('change'); // Clear country
+            $('#region').val('').trigger('change');  // Clear region
+            $('#district').val('').trigger('change');// Clear district
+
+            // Fetch countries based on selected continent
+            $.get('/dashboard/get-countries', { continent: selectedContinent }, function(data) {
+                $('#country').html('<option value="">Select Country</option>');
+                data.forEach(country => {
+                    $('#country').append(`<option value="${country.id}">${country.country}</option>`);
+                });
+            });
+          }
+          $(this).removeAttr('data-updated'); // Clean up
+
+            // Update original continent
+            originalContinent = selectedContinent;
+        }
+    });
+
+    // When country is changed
+    $('#country').on('change', function() {
+        const selectedCountry = $(this).val();
+        const clearData = $(this).is('[data-updated]') ;
+
+        // If country is changed, clear region and district
+        if (selectedCountry !== originalCountry) {
+          if (!clearData) {
+            $('#region').val('').trigger('change'); // Clear region
+            $('#district').val('').trigger('change');// Clear district
+
+            // Fetch regions based on selected country
+            $.get('/dashboard/get-regions', { country: selectedCountry }, function(data) {
+                $('#region').html('<option value="">Select Region</option>');
+                data.forEach(region => {
+                    $('#region').append(`<option value="${region.id}">${region.region}</option>`);
+                });
+            });
+          }
+          $(this).removeAttr('data-updated'); // Clean up
+
+            // Update original country
+            originalCountry = selectedCountry;
+        }
+    });
+
+    // When region is changed
+    $('#region').on('change', function() {
+        const selectedRegion = $(this).val();
+        const clearData = $(this).is('[data-updated]') ;
+
+        // If region is changed, clear district
+        if (selectedRegion !== originalRegion) {
+          if (!clearData) {
+
+            $('#district').val('').trigger('change'); // Clear district
+
+            // Fetch districts based on selected region
+            $.get('/dashboard/get-districts', { region: selectedRegion }, function(data) {
+                $('#district').html('<option value="">Select District</option>');
+                data.forEach(district => {
+                    $('#district').append(`<option value="${district.id}">${district.district}</option>`);
+                });
+            });
+          }
+          $(this).removeAttr('data-updated'); // Clean up
+
+          // Update original region
+          originalRegion = selectedRegion;
+        }
+    });
+
+    // When district is selected
+    $('#district').on('change', function() {
+        const selectedDistrict = $(this).val();
+
+        // If district is selected, populate continent, country, and region
+        if (selectedDistrict) {
+            fetch(`/dashboard/get-region-chain?districtId=${selectedDistrict}`)
+                .then(res => res.json())
+                .then(data => {
+                    $('#continent').val(data.continent_id).attr('data-updated', 'true').trigger('change'); // Set continent
+                    $('#country').val(data.country_id).attr('data-updated', 'true').trigger('change');     // Set country
+                    $('#region').val(data.region_id).attr('data-updated', 'true').trigger('change');       // Set region
+                });
+        }
+    });
+
+    // Select categories
+    $.get('/dashboard/get-map-categories', function(data) {
+          // $('#categories').html('<option value="">Select Categories</option>');
+          data.forEach(category => {
+              $('#categories').append(`<option value="${category.id}">${category.name}</option>`);
+          });
+      });
+});
+
+
+
+$("#add_new_map_form").on("submit", function (event) {
+    "use strict";
+
+    const form = this;
+
+    if (!form.checkValidity()) {
+      event.preventDefault();
+      event.stopPropagation();
+      form.classList.add("was-validated");
+      return false;
+    }
+
+    $("#loading-spinner").removeClass("d-none");
+
+    var data = new FormData(form);
+
+     // Get selected categories as array
+    const selectedCategories = $('#categories').val();
+    formData.delete('categories[]'); // Remove the original categories data
+    selectedCategories.forEach(categoryId => {
+      formData.append('categories[]', categoryId);
+    });
+
+    $.ajax({
+      url: '{% url "dashboard:add_map" %}',
+      type: "POST",
+      data: data,
+      processData: false,
+      contentType: false,
+      success: function (data) {
+        if (data.status == 200) {
+          $("#loading-spinner").addClass("d-none");
+          Toast.fire({
+            icon: "success",
+            title: data.message,
+          });
+          setTimeout(function () {
+            history.back();
+          }, 2000);
+        } else {
+          $("#loading-spinner").addClass("d-none");
+          Toast.fire({
+            icon: "error",
+            title: data.message,
+          });
+        }
+      },
+    });
+    return false;
+  });
+
+</script>
+
+
+
+
+
+
+
+
+
+<!-- <script>
+   $('#continent, #country, #region, #district').select2({ width: '100%' });
+
+   $('#district').on('change', function () {
+      const districtId = $(this).val();
+      if (districtId) {
+        fetch(`/dashboard/get-region-chain?districtId=${districtId}`)
+          .then(res => res.json())
+          .then(data => {
+            $('#region').val(data.region_id).trigger('change');
+            $('#country').val(data.country_id).trigger('change');
+            $('#continent').val(data.continent_id).trigger('change');
+          });
+      }
+    });
+
+    $('#region').on('change', function () {
+      const regionId = $(this).val();
+      if (regionId) {
+        fetch(`/dashboard/get-country-chain?regionId=${regionId}`)
+          .then(res => res.json())
+          .then(data => {
+            $('#country').val(data.country_id).trigger('change');
+            $('#continent').val(data.continent_id).trigger('change');
+          });
+      }
+    });
+
+
+  // $('#continent').change(function () {
+  //   const continentId = $(this).val();
+  //   $.get('/dashboard/get-countries', { continent: continentId }, function (data) {
+  //     $('#country').html('<option value="">Select Country</option>');
+  //     data.forEach(country => {
+  //       $('#country').append(`<option value="${country.id}">${country.country}</option>`);
+  //     });
+  //   });
+  // });
+
+  // $('#country').change(function () {
+  //   const countryId = $(this).val();
+  //   $.get('/dashboard/get-regions', { country: countryId }, function (data) {
+  //     $('#region').html('<option value="">Select Region</option>');
+  //     data.forEach(region => {
+  //       $('#region').append(`<option value="${region.id}">${region.region}</option>`);
+  //     });
+  //   });
+  // });
+
+  // $('#region').change(function () {
+  //   const regionId = $(this).val();
+  //   $.get('/dashboard/get-districts', { region: regionId }, function (data) {
+  //     $('#district').html('<option value="">Select District</option>');
+  //     data.forEach(district => {
+  //       $('#district').append(`<option value="${district.id}">${district.district}</option>`);
+  //     });
+  //   });
+  // });
+</script>
+
+
+<script>
+  $(document).ready(function() {
+  // Track original continent and country
+  let originalContinent = null;
+  let originalCountry = null;
+
+  // When continent is changed
+  $('#continent').on('change', function() {
+    const selectedContinent = $(this).val();
+    
+    // If the continent changes and doesn't match the previously selected one, reset all fields
+    if (selectedContinent !== originalContinent) {
+      // Reset country, region, and district
+      $('#country').val('').trigger('change');  // Clear country
+      $('#region').val('').trigger('change');   // Clear region
+      $('#district').val('').trigger('change'); // Clear district
+    }
+    
+    // Update the original continent
+    originalContinent = selectedContinent;
+  });
+
+  // When country is changed
+  $('#country').on('change', function() {
+    const selectedCountry = $(this).val();
+    
+    // If the country changes and doesn't match the previously selected one, reset region and district
+    if (selectedCountry !== originalCountry) {
+      // Clear region and district
+      $('#region').val('').trigger('change');
+      $('#district').val('').trigger('change');
+          }
+    
+    // Update the original country
+    originalCountry = selectedCountry;
+  });
+
+  // When district is selected, update the continent and country
+  $('#district').on('change', function() {
+    const selectedDistrict = $(this).val();
+    
+    // If a valid district is selected, update the country and continent accordingly
+    if (selectedDistrict) {
+      // Assuming the data is stored as data attributes or can be fetched from the selected option
+      const districtData = $(this).find('option:selected').data('district'); // Make sure the option has `data-district` with continent and country
+
+      // Update the continent and country based on selected district
+      originalContinent = districtData.continent;
+      originalCountry = districtData.country;
+
+      // Automatically update the continent and country fields
+      $('#continent').val(originalContinent).trigger('change');
+      $('#country').val(originalCountry).trigger('change');
+    }
+  });
+});
+</script> -->
+
+
+<script>
+  document.getElementById('image').addEventListener('change', function (event) {
+    const preview = document.getElementById('image-preview');
+    const file = event.target.files[0];
+
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    } else {
+      preview.src = '#';
+      preview.style.display = 'none';
+    }
+  });
+</script>
+
+{% endblock %}

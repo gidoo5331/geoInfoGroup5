@@ -1,0 +1,50 @@
+  <!-- Modal -->
+{% if user.is_authenticated %}
+  <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="userModalLabel">Add User</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div id="message"></div>
+        <div class="modal-body">
+          <form action="" method="POST" id="user_form" enctype="multipart/form-data" >
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="email" class="col-form-label">Email:</label>
+              <input type="email" class="form-control" name="email" id="email" required>
+              <div class="invalid-feedback">
+                Email is required
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="first_name" class="col-form-label">First Name:</label>
+              <input type="text" class="form-control" name="first_name" id="first_name" required>
+              <div class="invalid-feedback">
+                First name is required.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="last_name" class="col-form-label">Last Name:</label>
+              <input type="text" class="form-control" name="last_name" id="last_name" required>
+              <div class="invalid-feedback">
+                Last name is required.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="phone" class="col-form-label">Phone:</label>
+              <input type="number" class="form-control" name="phone" id="phone">
+            </div>
+               <div class="d-grid d-md-flex justify-content-md-end ">
+                <button type="submit" id="user_submit" class="btn btn-success ">Add User</button>
+              </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}           

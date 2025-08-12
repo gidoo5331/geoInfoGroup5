@@ -1,0 +1,191 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block titile %} Users {% endblock %}
+
+{% block body %}
+
+<div class="container">
+    <div class="page-inner">
+        <div class="page-header">
+          <h3 class="fw-bold mb-3">Users</h3>
+          <ul class="breadcrumbs mb-3">
+            <li class="nav-home">
+              <a href="/dashboard">
+                <i class="icon-home"></i>
+              </a>
+            </li>
+            <li class="separator">
+              <i class="icon-arrow-right"></i>
+            </li>
+            <li class="nav-item">
+              <a href="/dashboard/users">Users</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-md-12">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">List of All Users</h4>
+              <button type="button" class="btn btn-success px-3 py-2" data-bs-toggle="modal" data-bs-target="#userModal">
+                <i class="bi bi-plus"></i>Add User
+            </button>
+          </div>
+
+          {% include 'dashboard/components/modals/user-modal.html' %}
+
+          <div class="card-body">
+            <div class="table-responsive">
+              <table
+                id="users-datatables"
+                class="display table table-striped table-hover"
+              >
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <!-- <tfoot>
+                  <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                  </tr>
+                </tfoot> -->
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td data-id="{{user.id}}" class="data-name">{{user.username}}</td>
+                        <td>{{user.email |lower}}</td>
+                        <td>{{user.first_name | title}}</td>
+                        <td>{{user.last_name | title}}</td>
+                        <td>{{user.phone}}</td>
+            
+                        <td class="text-en d-flex justify-content-center">
+                          <button type="button" class="edit-btn btn btn-success" data-id="{{user.id}}"><i class="bi bi-pencil-square"></i> Edit</button>
+                          <button type="button" class="delete-btn btn btn-danger ms-1" data-id="{{user.id}}"><i class="bi bi-trash"></i> Delete</button>
+                        </td>
+                      </tr>
+                    {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script>
+    $(document).ready(function () {
+        $("#users-datatables").DataTable({});
+    });
+
+
+   $("#user_form").on("submit", function (event) {
+        "use strict";
+
+ const form = this;
+
+    if (!form.checkValidity()) {
+      event.preventDefault();
+      event.stopPropagation();
+      form.classList.add("was-validated");
+      return false;
+    }
+        $('#loading-spinner').removeClass('d-none');
+
+    var data = new FormData(form);
+
+        $.ajax({
+          url: '{% url "dashboard:dashboard_users" %}', // same url 'action' in form
+          type: 'POST',
+          data: data,
+          processData: false,
+          contentType: false,
+          success: function (data) {
+
+            if (data.status == 200) {
+              $('#loading-spinner').addClass('d-none')
+            $('#userModal').modal('hide')
+
+              Toast.fire({
+                icon: 'success',
+                title: data.message,
+              })
+              setTimeout(function () { window.location.reload() }, 2000)
+
+            } else {
+              $('#loading-spinner').addClass('d-none')
+              Toast.fire({
+                icon: 'error',
+                title: data.message,
+              })
+            }
+
+          }
+        });
+      return false;
+    });
+
+
+  $('#users-datatables').on('click', '.delete-btn', function () {
+    var id = $(this).attr("data-id");
+
+    Swal.fire({
+        title: "Confirmation",
+        text: "You are about to delete this user. Continue?",
+        icon: "info",
+        showCancelButton: true,
+        confirmButtonText: "Continue",
+        confirmButtonColor: '#F25961',
+        cancelButtonColor: '#31CE36',
+    }).then((result) => {
+        if (!result.isConfirmed) return;
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            iconColor: 'red',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: "Yes, delete it!",
+            cancelButtonText: "No, cancel!",
+        }).then((result) => {
+            if (!result.isConfirmed) return;
+
+            $.ajax({
+                url: `{% url "dashboard:dashboard_users" %}?id=${id}`,
+                type: 'DELETE',
+                processData: false,
+                contentType: false,
+                success: function (data) {
+                    Swal.fire({
+                        title: data.status == '200' ? "Success!" : "Error!",
+                        text: data.status == '200' ? "Record deleted successfully" : `Oops, ${data.message}`,
+                        icon: data.status == '200' ? "success" : "error",
+                    }).then(() => {
+                        if (data.status == '200') location.reload();
+                    });
+                }
+            });
+        });
+    });
+});
+
+</script>
+
+{% endblock %}

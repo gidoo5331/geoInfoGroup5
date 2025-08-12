@@ -1,0 +1,60 @@
+{% extends 'dashboard/base.html' %} 
+{% load static %} 
+
+{% block titile %}{{country.country}} {% endblock %} 
+
+{% block body %}
+<div class="container">
+  <div class="page-inner">
+    <div class="page-header">
+      <h3 class="fw-bold mb-3">Country</h3>
+      <ul class="breadcrumbs mb-3">
+        <li class="nav-home">
+          <a href="/dashboard">
+            <i class="icon-home"></i>
+          </a>
+        </li>
+        <li class="separator">
+          <i class="icon-arrow-right"></i>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'dashboard:dashboard_countries' %}">Countries</a>
+        </li>
+        <li class="separator">
+          <i class="icon-arrow-right"></i>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'dashboard:dashboard_countries' %}?id={{country.id}}">{{country.country}}</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="col-md-12">
+      <div class="card" style="margin-bottom: 0;">
+        <div class="card-header d-flex justify-content-between">
+          <h4 class="card-title">Details of {{country.country}} ({{country.country_code}})</h4>
+          <button  type="button" class="btn btn-success px-3 py-2" onclick="location.href=`{% url 'dashboard:dashboard_countries' %}`">
+            <i class="bi bi-arrow-left-circle me-2"></i>Back</button>
+        </div>
+
+        <div class="card-body">
+          <div id="map" style="height: 600px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} 
+
+
+{% block js %}
+<script>
+  var geojsonData = {{ country_geojson|safe }}; // Inject GeoJSON data
+
+  var geojsonLayer = L.geoJSON(geojsonData).addTo(map);
+
+  // Automatically fit map to GeoJSON bounds
+  map.fitBounds(geojsonLayer.getBounds());
+</script>
+
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block title %} Map Details {% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="page-inner">
+        <div class="page-header">
+          <h3 class="fw-bold mb-3">Maps</h3>
+          <ul class="breadcrumbs mb-3">
+            <li class="nav-home">
+              <a href="/dashboard">
+                <i class="icon-home"></i>
+              </a>
+            </li>
+            <li class="separator">
+              <i class="icon-arrow-right"></i>
+            </li>
+            <li class="nav-item">
+              <a href="/dashboard/maps">Maps</a>
+            </li>
+            <li class="separator">
+              <i class="icon-arrow-right"></i>
+            </li>
+            <li class="nav-item">
+              <a href="/dashboard/maps?id={{map.id}}">{{map.title}}</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="card-title">Details of {{map.title}}</h4>
+                    <div>
+                        <a href="{% url 'dashboard:edit_map' %}?map_id={{ map.id }}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <button class="btn btn-danger btn-sm" onclick="confirmDelete({{ map.id }})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            {% if map.image %}
+                            <img src="{{ map.image.url }}" alt="{{ map.title }}" class="img-fluid rounded mb-4 h-100">
+                             {% else %}
+                            <img class="" src="{% static 'rootApp/assets/image/thumbnail.jpg' %}" alt="{{ map.title}}"/>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <th width="150">Title</th>
+                                        <td>{{ map.title }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Description</th>
+                                        <td>{{ map.description|default:"No description available" }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Source</th>
+                                        <td>{{ map.source|default:"No source available" }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Scale</th>
+                                        <td>{{ map.scale|default:"No scale available" }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Projection</th>
+                                        <td>{{ map.projection|default:"No projection available" }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Resolution</th>
+                                        <td>{{ map.resolution|default:"No resolution available" }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Categories</th>
+                                        <td>
+                                            {% if map.categories.count == 0 %}
+                                                <span class="badge bg-secondary">No categories assigned</span>
+                                            {% endif %}
+                                            {% for category in map.categories.all %}
+                                                <span class="badge bg-primary">{{ category.name }}</span>
+                                            {% endfor %}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Location</th>
+                                        <td>
+                                            {{ map.region.region|default:"No region available" }}, 
+                                            {{ map.country.country|default:"No country available" }}, 
+                                            {{ map.continent.continent|default:"No continent available" }}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script>
+let mapIdToDelete = null;
+
+function confirmDelete(mapId) {
+    mapIdToDelete = mapId;
+    $('#deleteModal').modal('show');
+}
+
+function deleteMap() {
+    if (!mapIdToDelete) return;
+
+    $.ajax({
+        url: `{% url 'dashboard:maps' %}?id=${mapIdToDelete}`,
+        type: 'DELETE',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        success: function(response) {
+            if (response.status === '200') {
+                Toast.fire({
+                    icon: 'success',
+                    title: response.message
+                });
+                setTimeout(() => {
+                    window.location.href = '{% url "dashboard:maps" %}';
+                }, 1500);
+            } else {
+                Toast.fire({
+                    icon: 'error',
+                    title: response.message
+                });
+            }
+        },
+        error: function() {
+            Toast.fire({
+                icon: 'error',
+                title: 'Error deleting map'
+            });
+        }
+    });
+    $('#deleteModal').modal('hide');
+}
+</script>
+{% endblock %}

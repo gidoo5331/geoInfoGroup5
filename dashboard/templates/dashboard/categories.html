@@ -1,0 +1,218 @@
+{% extends 'dashboard/base.html' %} 
+{% load static %} 
+
+{% block titile %}Categories {% endblock %} 
+
+{% block body %}
+<div class="container">
+  <div class="page-inner">
+    <div class="page-header">
+      <h3 class="fw-bold mb-3">Categories</h3>
+      <ul class="breadcrumbs mb-3">
+        <li class="nav-home">
+          <a href="/dashboard">
+            <i class="icon-home"></i>
+          </a>
+        </li>
+        <li class="separator">
+          <i class="icon-arrow-right"></i>
+        </li>
+        <li class="nav-item">
+          <a href="/dashboard/continents">Categories</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="card-title">List of All Categories</h4>
+            <button type="button" class="btn btn-success px-3 py-2" data-bs-toggle="modal" data-bs-target="#categoryModal">
+                <i class="bi bi-plus"></i>Add Category
+            </button>
+        </div>
+
+        {% include 'dashboard/components/modals/category-modal.html' %}
+
+        <div class="card-body">
+          <div class="table-responsive">
+            <table
+              id="categories-datatable"
+              class="display table table-striped table-hover"
+            >
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Code</th>
+                  <th>Name</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tfoot>
+                <tr>
+                  <th>#</th>
+                  <th>Code</th>
+                  <th>Name</th>
+                  <th>Actions</th>
+                </tr>
+              </tfoot>
+              <tbody>
+                {% for category in categories %}
+                <tr>
+                  <td style="width: 5px">{{forloop.counter}}</td>
+                  <td data-id="{{category.id}}" class="data-code">
+                    {{category.code}}
+                  </td>
+                  <td class="data-name">{{category.name}}</td>
+
+                  <td class="text-en d-flex justify-content-start">
+                    <button
+                      type="button"
+                      class="edit-btn btn btn-success"
+                      data-id="{{category.id}}"
+                      data-bs-toggle="modal"
+                      data-bs-target="#categoryModal"
+                    >
+                      <i class="bi bi-pencil-square"></i> Edit
+                    </button>
+                    <button
+                      type="button"
+                      class="delete-btn btn btn-danger ms-1"
+                      data-id="{{category.id}}"
+                    >
+                      <i class="bi bi-trash"></i> Delete
+                    </button>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} 
+
+
+{% block js %}
+<script>
+  $(document).ready(function () {
+    const table = $("#categories-datatable").DataTable();
+});
+
+   
+  $("#category_form").on("submit", function (event) {
+    "use strict";
+
+    const form = this;
+
+    if (!form.checkValidity()) {
+      event.preventDefault();
+      event.stopPropagation();
+      form.classList.add("was-validated");
+      return false;
+    }
+
+    $("#loading-spinner").removeClass("d-none");
+
+    var data = new FormData(form);
+
+    $.ajax({
+      url: '{% url "dashboard:categories_url" %}',
+      type: "POST",
+      data: data,
+      processData: false,
+      contentType: false,
+      success: function (data) {
+        if (data.status == 200) {
+          $("#loading-spinner").addClass("d-none");
+          $('#categoryModal').modal('hide')
+          Toast.fire({
+            icon: "success",
+            title: data.message,
+          });
+          setTimeout(function () {
+            window.location.reload();
+          }, 2000);
+        } else {
+          $("#loading-spinner").addClass("d-none");
+          Toast.fire({
+            icon: "error",
+            title: data.message,
+          });
+        }
+      },
+    });
+    return false;
+  });
+
+  $("#categories-datatable").on("click", ".edit-btn", function () {
+    id = $(this).attr("data-id");
+    $("#categoryModalLabel").html("Edit Category");
+    $("#category_submit").html("Edit Category");
+    $("#method").attr("value", "PUT");
+    $("#id").attr("value", id);
+
+    $.ajax({
+      url: `{% url "dashboard:categories_url" %}?id=${id}&dataOnly=true`,
+      type: "GET",
+      processData: false,
+      contentType: false,
+      success: function (data) {
+        $("#name").val(data.category.name);
+        $("#code").val(data.category.code);
+      },
+    });
+  });
+
+  $('#categories-datatable').on('click', '.delete-btn', function () {
+    var id = $(this).attr("data-id");
+
+    Swal.fire({
+        title: "Confirmation",
+        text: "You are about to delete this category. Continue?",
+        icon: "info",
+        showCancelButton: true,
+        confirmButtonText: "Continue",
+        confirmButtonColor: '#F25961',
+        cancelButtonColor: '#31CE36',
+    }).then((result) => {
+        if (!result.isConfirmed) return;
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            iconColor: 'red',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: "Yes, delete it!",
+            cancelButtonText: "No, cancel!",
+        }).then((result) => {
+            if (!result.isConfirmed) return;
+
+            $.ajax({
+                url: `{% url "dashboard:categories_url" %}?id=${id}`,
+                type: 'DELETE',
+                processData: false,
+                contentType: false,
+                success: function (data) {
+                    Swal.fire({
+                        title: data.status == '200' ? "Success!" : "Error!",
+                        text: data.status == '200' ? "Record deleted successfully" : `Oops, ${data.message}`,
+                        icon: data.status == '200' ? "success" : "error",
+                    }).then(() => {
+                        if (data.status == '200') location.reload();
+                    });
+                }
+            });
+        });
+    });
+});
+
+</script>
+
+{% endblock %}

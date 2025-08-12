@@ -1,0 +1,23 @@
+.login-container{
+ height: 100vh;
+}
+
+.login-body{
+  /* height: inherit; */
+  margin: auto;
+  width: 40%;
+  justify-self: center;
+}
+
+.signin-form-container{
+  /* width: 40%; */
+}
+
+.remember-container, .description, .not-a-member {
+  font-size: 14px;
+  padding: 10px 0;
+}
+
+.link{
+  text-decoration: none;
+}

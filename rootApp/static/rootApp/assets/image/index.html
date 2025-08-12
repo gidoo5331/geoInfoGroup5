@@ -1,0 +1,421 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>GeoVault - Your Digital Map Library Awaits!</title>
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="GeoVault is an innovative platform for storing, organizing, and accessing hard copy maps in digital form—anytime, anywhere.">
+  <meta name="keywords" content="GeoVault, map storage, digital archive, GIS, historical maps, document scanning">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'rootApp/assets//vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'rootApp/assets//vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'rootApp/assets//vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'rootApp/assets//vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'rootApp/assets//vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'rootApp/assets/css/home.css' %}" rel="stylesheet">
+
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="assets/img/logo.png" alt=""> -->
+        <h1 class="sitename">GeoVault</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li class="dropdown"><a href="/maps"><span>Map Vault</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="/maps?category=Historic">Historic</a></li>
+              <li><a href="/maps?category=Topographic">Topographic</a></li>
+              <li><a href="/maps?category=Thematic">Thematic</a></li>
+              <li><a href="/maps?category=Administrative">Administrative</a></li>
+            </ul>
+          </li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+      <img src="{% static 'rootApp/assets/image/hero-bg-2.jpg' %}" alt="" class="hero-bg">
+
+      <div class="container">
+        <div class="row gy-4 justify-content-between">
+          <div class="col-lg-4 order-lg-last hero-img" data-aos="zoom-out" data-aos-delay="100">
+            <img src="{% static 'rootApp/assets/image/hero-img.png' %}" class="img-fluid animated" alt="GeoVault Preview">
+          </div>
+          <div class="col-lg-6 d-flex flex-column justify-content-center" data-aos="fade-in">
+            <!-- <h1>Explore Archived Maps with <span>GeoVault</span></h1>
+            <p>GeoVault is your digital gateway to explore, access, and preserve scanned paper maps—securely and easily, from anywhere.</p>   
+              -->
+            <h1>Explore Maps Like Never Before with <span>GeoVault</span></h1>
+            <!-- <h1>Discover a New Way to Explore Maps with <span>GeoVault</span></h1> -->
+            <p>Unlock the power of digital archiving with GeoVault—your secure, easy-to-use platform for accessing and preserving scanned maps, all from the comfort of anywhere.</p>
+
+            <!-- <p>Your secure online platform for preserving, accessing, and managing hard copy maps in digital form.</p>         -->
+            <div class="d-flex">
+              <a href="#about" class="btn-get-started">Get Started</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="hero-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28 " preserveAspectRatio="none">
+        <defs>
+          <path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"></path>
+        </defs>
+        <g class="wave1">
+          <use xlink:href="#wave-path" x="50" y="3"></use>
+        </g>
+        <g class="wave2">
+          <use xlink:href="#wave-path" x="50" y="0"></use>
+        </g>
+        <g class="wave3">
+          <use xlink:href="#wave-path" x="50" y="9"></use>
+        </g>
+      </svg>
+
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row align-items-xl-center gy-5">
+
+          <div class="col-xl-5 content">
+            <h3>About GeoVault</h3>
+            <h2>Your Digital Map Archive</h2>
+            <!-- <h2>Preserving the Past, Powering the Future</h2> -->
+            <p>GeoVault bridges the gap between past and present by transforming hardcopy maps into accessible digital treasures. Whether you're a researcher, planner, student, or explorer, GeoVault lets you browse historic, thematic, and topographic maps with ease.</p>
+            <a href="#" class="read-more"><span>Learn More</span><i class="bi bi-arrow-right"></i></a>
+          </div>
+
+          <div class="col-xl-7">
+            <div class="row gy-4 icon-boxes">
+
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="icon-box">
+                  <i class="bi bi-map"></i>
+                  <h3>Map Categories</h3>
+                  <p>Browse maps by type—Historic, Topographic, Thematic, or Administrative—for focused discovery.</p>
+                </div>
+              </div> <!-- End Icon Box -->
+
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="icon-box">
+                  <i class="bi bi-cloud-arrow-down"></i>
+                  <h3>Access Anywhere</h3>
+                  <p>View and download scanned maps on any device, anytime, securely.</p>
+                </div>
+              </div> <!-- End Icon Box -->
+
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="icon-box">
+                  <i class="bi bi-cloud-upload"></i>
+                  <h3>Secure Upload</h3>
+                  <p>Admins can quickly digitize and upload paper maps with just a few clicks.</p>
+                </div>
+              </div> <!-- End Icon Box -->
+
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="icon-box">
+                  <i class="bi bi-search"></i>
+                  <h3>Powerful Search</h3>
+                  <p>Quickly find maps using category filters, keywords, or geographic tags.</p>
+                </div>
+              </div> <!-- End Icon Box -->
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /About Section -->
+
+
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats section light-background">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
+            <i class="bi bi-map"></i>
+            <div class="stats-item">
+              <span data-purecounter-start="0" data-purecounter-end="1248" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Maps Archived</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
+            <i class="bi bi-globe"></i>
+            <div class="stats-item">
+              <span data-purecounter-start="0" data-purecounter-end="72" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Countries Covered</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
+            <i class="bi bi-collection"></i>
+            <div class="stats-item">
+              <span data-purecounter-start="0" data-purecounter-end="310" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Categories</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
+            <i class="bi bi-people"></i>
+            <div class="stats-item">
+              <span data-purecounter-start="0" data-purecounter-end="1800" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Users</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Stats Section -->
+
+
+            <!-- Maps Showcase Section -->
+            <section id="maps-showcase" class="maps-showcase section">
+
+              <div class="container" data-aos="fade-up">
+                  <div class="section-title">
+                      <h2>Featured Maps</h2>
+                      <div><span>Explore some of our most popular maps</span></div>
+                  </div>
+  
+                  <div class="row">
+                      <!-- Map 1 -->
+                      <div class="col-lg-4 col-md-6">
+                          <div class="map-item">
+                              <img src="path-to-map-image1.jpg" alt="Map 1" class="img-fluid">
+                              <div class="map-title">
+                                  <h5>Historic Map of 1800s</h5>
+                              </div>
+                              <a href="map1-detail-page.html" class="btn btn-primary">View Details</a>
+                          </div>
+                      </div>
+  
+                      <!-- Map 2 -->
+                      <div class="col-lg-4 col-md-6">
+                          <div class="map-item">
+                              <img src="path-to-map-image2.jpg" alt="Map 2" class="img-fluid">
+                              <div class="map-title">
+                                  <h5>Topographic Map of City</h5>
+                              </div>
+                              <a href="map2-detail-page.html" class="btn btn-primary">View Details</a>
+                          </div>
+                      </div>
+  
+                      <!-- Map 3 -->
+                      <div class="col-lg-4 col-md-6">
+                          <div class="map-item">
+                              <img src="path-to-map-image3.jpg" alt="Map 3" class="img-fluid">
+                              <div class="map-title">
+                                  <h5>Thematic Map: Climate Change</h5>
+                              </div>
+                              <a href="map3-detail-page.html" class="btn btn-primary">View Details</a>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+  
+          </section>
+
+
+   
+    <!-- Faq Section -->
+    <section id="faq" class="faq section light-background">
+
+      <div class="container-fluid">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-7 d-flex flex-column justify-content-center order-2 order-lg-1">
+
+            <div class="content px-xl-5" data-aos="fade-up" data-aos-delay="100">
+              <h3><span>Frequently Asked </span><strong>Questions</strong></h3>
+              <div><span>Have questions?</span> <span class="description-title">We have answers!</span></div>
+            </div>
+
+            <div class="faq-container px-xl-5" data-aos="fade-up" data-aos-delay="200">
+
+              <div class="faq-item faq-active">
+                <i class="faq-icon bi bi-question-circle"></i>
+                <h3> What is GeoVault?</h3>
+                <div class="faq-content">
+                  <p>GeoVault is an online platform for storing, organizing, and accessing scanned paper maps digitally. It's your secure digital archive for various types of maps, available anytime and anywhere.
+                </div>
+                <i class="faq-toggle bi bi-chevron-right"></i>
+              </div><!-- End Faq item-->
+
+              <div class="faq-item">
+                <i class="faq-icon bi bi-question-circle"></i>
+                <h3>Can I access my maps from any device?</h3>
+                <div class="faq-content">
+                  <p>Yes, GeoVault is accessible from any device with an internet connection, allowing you to view, download, and manage your maps from anywhere, at any time.
+                </div>
+                <i class="faq-toggle bi bi-chevron-right"></i>
+              </div><!-- End Faq item-->
+
+              <div class="faq-item">
+                <i class="faq-icon bi bi-question-circle"></i>
+                <h3>What types of maps are available in GeoVault?</h3>
+                <div class="faq-content">
+                  <p> GeoVault includes a variety of map categories, such as Historic, Topographic, Thematic, and Administrative maps. You can easily browse through these categories for focused discovery.
+                </div>
+                <i class="faq-toggle bi bi-chevron-right"></i>
+              </div><!-- End Faq item-->
+
+            </div>
+
+          </div>
+
+          <div class="col-lg-5 order-1 order-lg-2">
+            <img src="assets/img/faq.jpg" class="img-fluid" alt="" data-aos="zoom-in" data-aos-delay="100">
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Faq Section -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Contact</h2>
+        <div><span>Check Our</span> <span class="description-title">Contact</span></div>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-4">
+            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
+              <i class="bi bi-geo-alt flex-shrink-0"></i>
+              <div>
+                <h3>Address</h3>
+                <p>A108 Adam Street, New York, NY 535022</p>
+              </div>
+            </div><!-- End Info Item -->
+
+            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+              <i class="bi bi-telephone flex-shrink-0"></i>
+              <div>
+                <h3>Call Us</h3>
+                <p>+1 5589 55488 55</p>
+              </div>
+            </div><!-- End Info Item -->
+
+            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+              <i class="bi bi-envelope flex-shrink-0"></i>
+              <div>
+                <h3>Email Us</h3>
+                <p>info@example.com</p>
+              </div>
+            </div><!-- End Info Item -->
+
+          </div>
+
+          <div class="col-lg-8">
+            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+              <div class="row gy-4">
+
+                <div class="col-md-6">
+                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                </div>
+
+                <div class="col-md-6 ">
+                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                </div>
+
+                <div class="col-md-12">
+                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                </div>
+
+                <div class="col-md-12">
+                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                </div>
+
+                <div class="col-md-12 text-center">
+                  <div class="loading">Loading</div>
+                  <div class="error-message"></div>
+                  <div class="sent-message">Your message has been sent. Thank you!</div>
+
+                  <button type="submit">Send Message</button>
+                </div>
+
+              </div>
+            </form>
+          </div><!-- End Contact Form -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Contact Section -->
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+  
+
+    <div class="container copyright text-center mt-4">
+      <p>  © {% now "Y" %} All Rights Reserved by <strong class="px-1 sitename"><a href="https://github.com/gidoo5331/geoVault">Group 5</a></strong></p>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'rootApp/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'rootApp/assets/vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'rootApp/assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'rootApp/assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'rootApp/assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'rootApp/assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'rootApp/assets/js/home.js' %}"></script>
+
+</body>
+
+</html>
