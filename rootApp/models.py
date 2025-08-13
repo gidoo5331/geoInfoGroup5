@@ -1,6 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
-from django.contrib.gis.db import models
+# from django.contrib.gis.db import models
 # from django.contrib.gis.db.models import GeometryField
 from django.core.exceptions import ValidationError
 from django.utils.html import mark_safe
